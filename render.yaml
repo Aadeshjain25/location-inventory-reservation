@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: location-inventory-reservation-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: RETRY_WINDOW_MINUTES
+        value: '15'
+      - key: PORT
+        value: '3000'
