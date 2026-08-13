@@ -24,7 +24,7 @@ describe('Location inventory reservation', () => {
   let db: DatabaseService;
 
   beforeAll(async () => {
-    process.env.DATABASE_URL ||= 'postgresql://postgres:postgres@localhost:5432/inventory';
+    process.env.DATABASE_URL ||= 'postgresql://postgres:MyLocalPassword123@localhost:5432/inventory';
     process.env.RETRY_WINDOW_MINUTES = '15';
 
     const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();

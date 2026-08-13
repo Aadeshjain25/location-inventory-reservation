@@ -561,11 +561,12 @@ Example:
 
 ```env
 PORT=3000
-DATABASE_URL=postgresql://postgres:postgres@localhost:5432/inventory
+DATABASE_URL=postgresql://postgres:your_local_password@localhost:5432/inventory
 RETRY_WINDOW_MINUTES=15
 POSTGRES_DB=inventory
 POSTGRES_USER=postgres
-POSTGRES_PASSWORD=postgres
+POSTGRES_PASSWORD=your_local_password
+
 POSTGRES_PORT=5432
 ```
 
@@ -669,7 +670,7 @@ Run:
 npm test
 ```
 
-Note: the tests expect PostgreSQL to be available at `DATABASE_URL`. By default that is `postgresql://postgres:postgres@localhost:5432/inventory`.
+Note: the tests expect PostgreSQL to be available at `DATABASE_URL`. By default that is `postgresql://postgres:your_local_password@localhost:5432/inventory`.
 
 ## Deployment Instructions
 
