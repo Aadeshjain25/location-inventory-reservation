@@ -1,458 +1,468 @@
 <!doctype html>
 <html lang="en">
-  <head>
+
+<head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Inventory Reservation Playground</title>
     <style>
-      :root {
-        --bg: #f4efe6;
-        --panel: #fffdf8;
-        --ink: #16212f;
-        --accent: #bb4d00;
-        --accent-soft: #ffe6d2;
-        --line: #dfd2c2;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        margin: 0;
-        font-family: Georgia, 'Times New Roman', serif;
-        color: var(--ink);
-        background:
-          radial-gradient(circle at top left, rgba(187, 77, 0, 0.16), transparent 30%),
-          linear-gradient(180deg, #f8f3eb 0%, var(--bg) 100%);
-      }
-
-      main {
-        max-width: 1120px;
-        margin: 0 auto;
-        padding: 32px 16px 48px;
-      }
-
-      h1,
-      h2 {
-        margin: 0 0 12px;
-        line-height: 1.1;
-      }
-
-      h1 {
-        font-size: clamp(2.25rem, 3.5vw, 3.75rem);
-      }
-
-      p {
-        margin: 0;
-      }
-
-      .hero {
-        margin-bottom: 24px;
-      }
-
-      .hero p {
-        max-width: 760px;
-        font-size: 1.05rem;
-      }
-
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 16px;
-      }
-
-      section {
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 20px;
-        padding: 18px;
-        box-shadow: 0 14px 32px rgba(22, 33, 47, 0.06);
-      }
-
-      .span-2 {
-        grid-column: span 2;
-      }
-
-      label {
-        display: block;
-        font-size: 0.92rem;
-        margin-bottom: 10px;
-      }
-
-      input,
-      select,
-      button,
-      textarea {
-        width: 100%;
-        margin-top: 6px;
-        border-radius: 12px;
-        border: 1px solid var(--line);
-        padding: 10px 12px;
-        font: inherit;
-        background: #fff;
-        color: var(--ink);
-      }
-
-      textarea {
-        min-height: 120px;
-      }
-
-      button {
-        background: var(--accent);
-        color: #fff;
-        border: 0;
-        cursor: pointer;
-        transition: transform 160ms ease, opacity 160ms ease;
-      }
-
-      button:hover {
-        opacity: 0.92;
-        transform: translateY(-1px);
-      }
-
-      .secondary {
-        background: var(--accent-soft);
-        color: var(--accent);
-      }
-
-      .stack {
-        display: grid;
-        gap: 10px;
-      }
-
-      .actions {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-
-      .triplet {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 10px;
-      }
-
-      pre,
-      .output {
-        margin: 0;
-        border-radius: 14px;
-        padding: 14px;
-        background: #1d2530;
-        color: #f4efe6;
-        overflow: auto;
-        min-height: 96px;
-      }
-
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 0.95rem;
-      }
-
-      th,
-      td {
-        padding: 10px 8px;
-        border-bottom: 1px solid var(--line);
-        text-align: left;
-      }
-
-      .pill {
-        display: inline-block;
-        padding: 4px 8px;
-        border-radius: 999px;
-        font-size: 0.8rem;
-        background: var(--accent-soft);
-        color: var(--accent);
-      }
-
-      @media (max-width: 800px) {
+         :root {
+            --bg: #f4efe6;
+            --panel: #fffdf8;
+            --ink: #16212f;
+            --accent: #bb4d00;
+            --accent-soft: #ffe6d2;
+            --line: #dfd2c2;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            font-family: Georgia, 'Times New Roman', serif;
+            color: var(--ink);
+            background: radial-gradient(circle at top left, rgba(187, 77, 0, 0.16), transparent 30%), linear-gradient(180deg, #f8f3eb 0%, var(--bg) 100%);
+        }
+        
+        main {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 32px 16px 48px;
+        }
+        
+        h1,
+        h2 {
+            margin: 0 0 12px;
+            line-height: 1.1;
+        }
+        
+        h1 {
+            font-size: clamp(2.25rem, 3.5vw, 3.75rem);
+        }
+        
+        p {
+            margin: 0;
+        }
+        
+        .hero {
+            margin-bottom: 24px;
+        }
+        
+        .hero p {
+            max-width: 760px;
+            font-size: 1.05rem;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        
+        section {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: 0 14px 32px rgba(22, 33, 47, 0.06);
+        }
+        
         .span-2 {
-          grid-column: span 1;
+            grid-column: span 2;
         }
-
-        .actions,
+        
+        label {
+            display: block;
+            font-size: 0.92rem;
+            margin-bottom: 10px;
+        }
+        
+        input,
+        select,
+        button,
+        textarea {
+            width: 100%;
+            margin-top: 6px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            padding: 10px 12px;
+            font: inherit;
+            background: #fff;
+            color: var(--ink);
+        }
+        
+        textarea {
+            min-height: 120px;
+        }
+        
+        button {
+            background: var(--accent);
+            color: #fff;
+            border: 0;
+            cursor: pointer;
+            transition: transform 160ms ease, opacity 160ms ease;
+        }
+        
+        button:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+        
+        .secondary {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+        
+        .stack {
+            display: grid;
+            gap: 10px;
+        }
+        
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+        
         .triplet {
-          grid-template-columns: 1fr;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
         }
-      }
+        
+        pre,
+        .output {
+            margin: 0;
+            border-radius: 14px;
+            padding: 14px;
+            background: #1d2530;
+            color: #f4efe6;
+            overflow: auto;
+            min-height: 96px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+        
+        th,
+        td {
+            padding: 10px 8px;
+            border-bottom: 1px solid var(--line);
+            text-align: left;
+        }
+        
+        .pill {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+        
+        @media (max-width: 800px) {
+            .span-2 {
+                grid-column: span 1;
+            }
+            .actions,
+            .triplet {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
-  </head>
-  <body>
+</head>
+
+<body>
     <main>
-      <div class="hero">
-        <div class="pill">Bonus Playground</div>
-        <h1>Location Inventory Reservation</h1>
-        <p>
-          A minimal browser UI for exercising the backend assignment flow: create products and locations,
-          assign inventory, start a checkout, move payment states, expire abandoned checkouts, and inspect
-          availability from both product and location perspectives.
-        </p>
-      </div>
+        <div class="hero">
+            <div class="pill">Bonus Playground</div>
+            <h1>Location Inventory Reservation</h1>
+            <p>
+                A minimal browser UI for exercising the backend assignment flow: create products and locations, assign inventory, start a checkout, move payment states, expire abandoned checkouts, and inspect availability from both product and location perspectives.
+            </p>
+        </div>
 
-      <div class="grid">
-        <section>
-          <h2>Create Product</h2>
-          <div class="stack">
-            <label>Product name<input id="productName" value="Playground Product" /></label>
-            <button onclick="createProduct()">Create product</button>
-            <pre id="productOutput"></pre>
-          </div>
-        </section>
+        <div class="grid">
+            <section>
+                <h2>Create Product</h2>
+                <div class="stack">
+                    <label>Product name<input id="productName" value="Playground Product" /></label>
+                    <button onclick="createProduct()">Create product</button>
+                    <pre id="productOutput"></pre>
+                </div>
+            </section>
 
-        <section>
-          <h2>Create Location</h2>
-          <div class="stack">
-            <label>Name<input id="locationName" value="Playground Hub" /></label>
-            <div class="triplet">
-              <label>City<input id="locationCity" value="Bangalore" /></label>
-              <label>State<input id="locationState" value="Karnataka" /></label>
-              <label>Priority<input id="locationPriority" type="number" value="1" min="0" /></label>
-            </div>
-            <label>Service pincodes (comma separated)<input id="locationPincodes" value="560001,560002" /></label>
-            <label>Active
+            <section>
+                <h2>Create Location</h2>
+                <div class="stack">
+                    <label>Name<input id="locationName" value="Playground Hub" /></label>
+                    <div class="triplet">
+                        <label>City<input id="locationCity" value="Bangalore" /></label>
+                        <label>State<input id="locationState" value="Karnataka" /></label>
+                        <label>Priority<input id="locationPriority" type="number" value="1" min="0" /></label>
+                    </div>
+                    <label>Service pincodes (comma separated)<input id="locationPincodes" value="560001,560002" /></label>
+                    <label>Active
               <select id="locationActive">
                 <option value="true" selected>true</option>
                 <option value="false">false</option>
               </select>
             </label>
-            <button onclick="createLocation()">Create location</button>
-            <pre id="locationOutput"></pre>
-          </div>
-        </section>
+                    <button onclick="createLocation()">Create location</button>
+                    <pre id="locationOutput"></pre>
+                </div>
+            </section>
 
-        <section>
-          <h2>Add Inventory</h2>
-          <div class="stack">
-            <label>Product ID<input id="inventoryProductId" /></label>
-            <label>Location ID<input id="inventoryLocationId" /></label>
-            <label>Stock<input id="inventoryStock" type="number" value="10" min="0" /></label>
-            <button onclick="addInventory()">Upsert inventory</button>
-            <pre id="inventoryWriteOutput"></pre>
-          </div>
-        </section>
+            <section>
+                <h2>Add Inventory</h2>
+                <div class="stack">
+                    <label>Product ID<input id="inventoryProductId" /></label>
+                    <label>Location ID<input id="inventoryLocationId" /></label>
+                    <label>Stock<input id="inventoryStock" type="number" value="10" min="0" /></label>
+                    <button onclick="addInventory()">Upsert inventory</button>
+                    <pre id="inventoryWriteOutput"></pre>
+                </div>
+            </section>
 
-        <section>
-          <h2>Checkout</h2>
-          <div class="stack">
-            <label>Product ID<input id="checkoutProductId" /></label>
-            <label>Quantity<input id="checkoutQuantity" type="number" value="1" min="1" /></label>
-            <div class="triplet">
-              <label>Pincode<input id="checkoutPincode" value="560001" /></label>
-              <label>City<input id="checkoutCity" value="Bangalore" /></label>
-              <label>State<input id="checkoutState" value="Karnataka" /></label>
-            </div>
-            <label>Idempotency key<input id="checkoutIdempotencyKey" /></label>
-            <button onclick="startCheckout()">Start checkout</button>
-            <div class="actions">
-              <button class="secondary" onclick="payment('success')">Payment success</button>
-              <button class="secondary" onclick="payment('failed')">Payment failed</button>
-              <button class="secondary" onclick="payment('abandoned')">Payment abandoned</button>
-              <button class="secondary" onclick="expireAbandoned()">Expire abandoned</button>
-            </div>
-            <pre id="checkoutOutput"></pre>
-          </div>
-        </section>
+            <section>
+                <h2>Checkout</h2>
+                <div class="stack">
+                    <label>Product ID<input id="checkoutProductId" /></label>
+                    <label>Quantity<input id="checkoutQuantity" type="number" value="1" min="1" /></label>
+                    <div class="triplet">
+                        <label>Pincode<input id="checkoutPincode" value="560001" /></label>
+                        <label>City<input id="checkoutCity" value="Bangalore" /></label>
+                        <label>State<input id="checkoutState" value="Karnataka" /></label>
+                    </div>
+                    <label>Idempotency key<input id="checkoutIdempotencyKey" /></label>
+                    <button onclick="startCheckout()">Start checkout</button>
+                    <div class="actions">
+                        <button class="secondary" onclick="payment('success')">Payment success</button>
+                        <button class="secondary" onclick="payment('failed')">Payment failed</button>
+                        <button class="secondary" onclick="payment('abandoned')">Payment abandoned</button>
+                        <button class="secondary" onclick="expireAbandoned()">Expire abandoned</button>
+                    </div>
+                    <pre id="checkoutOutput"></pre>
+                </div>
+            </section>
 
-        <section class="span-2">
-          <h2>Queries</h2>
-          <div class="actions">
-            <button onclick="refreshAvailability()">Refresh product availability</button>
-            <button onclick="refreshLocationInventory()">Refresh location inventory</button>
-          </div>
-          <div class="triplet" style="margin-top: 10px">
-            <label>Availability Product ID<input id="availabilityProductId" /></label>
-            <label>Inventory Location ID<input id="queryLocationId" /></label>
-            <label>Current checkout ID<input id="queryCheckoutId" /></label>
-          </div>
-          <div class="grid" style="margin-top: 10px">
-            <div class="output" id="availabilityOutput"></div>
-            <div class="output" id="locationInventoryOutput"></div>
-          </div>
-        </section>
-      </div>
+            <section class="span-2">
+                <h2>Queries</h2>
+                <div class="actions">
+                    <button onclick="refreshAvailability()">Refresh product availability</button>
+                    <button onclick="refreshLocationInventory()">Refresh location inventory</button>
+                </div>
+                <div class="triplet" style="margin-top: 10px">
+                    <label>Availability Product ID<input id="availabilityProductId" /></label>
+                    <label>Inventory Location ID<input id="queryLocationId" /></label>
+                    <label>Current checkout ID<input id="queryCheckoutId" /></label>
+                </div>
+                <div class="grid" style="margin-top: 10px">
+                    <div class="output" id="availabilityOutput"></div>
+                    <div class="output" id="locationInventoryOutput"></div>
+                </div>
+            </section>
+        </div>
     </main>
 
     <script>
-      const state = { currentCheckoutId: '' };
+        const state = {
+            currentCheckoutId: ''
+        };
 
-      function apiBase() {
-        return location.origin;
-      }
-
-      function setJson(id, value) {
-        document.getElementById(id).textContent = JSON.stringify(value, null, 2);
-      }
-
-      function ensureKey() {
-        const field = document.getElementById('checkoutIdempotencyKey');
-        if (!field.value) {
-          field.value = `playground-${Date.now()}`;
-        }
-      }
-
-      async function call(path, options = {}) {
-        const response = await fetch(apiBase() + path, {
-          headers: { 'Content-Type': 'application/json' },
-          ...options,
-        });
-        const body = await response.json();
-        if (!response.ok) {
-          throw body;
-        }
-        return body;
-      }
-
-      function syncIds(productId, locationId) {
-        if (productId) {
-          document.getElementById('inventoryProductId').value = productId;
-          document.getElementById('checkoutProductId').value = productId;
-          document.getElementById('availabilityProductId').value = productId;
-        }
-        if (locationId) {
-          document.getElementById('inventoryLocationId').value = locationId;
-          document.getElementById('queryLocationId').value = locationId;
-        }
-      }
-
-      async function createProduct() {
-        try {
-          const product = await call('/products', {
-            method: 'POST',
-            body: JSON.stringify({ name: document.getElementById('productName').value }),
-          });
-          syncIds(product.id, '');
-          setJson('productOutput', product);
-        } catch (error) {
-          setJson('productOutput', error);
-        }
-      }
-
-      async function createLocation() {
-        try {
-          const location = await call('/locations', {
-            method: 'POST',
-            body: JSON.stringify({
-              name: document.getElementById('locationName').value,
-              city: document.getElementById('locationCity').value,
-              state: document.getElementById('locationState').value,
-              priority: Number(document.getElementById('locationPriority').value),
-              servicePincodes: document
-                .getElementById('locationPincodes')
-                .value.split(',')
-                .map((value) => value.trim())
-                .filter(Boolean),
-              active: document.getElementById('locationActive').value === 'true',
-            }),
-          });
-          syncIds('', location.id);
-          setJson('locationOutput', location);
-        } catch (error) {
-          setJson('locationOutput', error);
-        }
-      }
-
-      async function addInventory() {
-        try {
-          const inventory = await call('/inventory', {
-            method: 'POST',
-            body: JSON.stringify({
-              productId: document.getElementById('inventoryProductId').value,
-              locationId: document.getElementById('inventoryLocationId').value,
-              stock: Number(document.getElementById('inventoryStock').value),
-            }),
-          });
-          setJson('inventoryWriteOutput', inventory);
-          await refreshAvailability();
-          await refreshLocationInventory();
-        } catch (error) {
-          setJson('inventoryWriteOutput', error);
-        }
-      }
-
-      async function startCheckout() {
-        try {
-          ensureKey();
-          const checkout = await call('/checkouts', {
-            method: 'POST',
-            body: JSON.stringify({
-              productId: document.getElementById('checkoutProductId').value,
-              quantity: Number(document.getElementById('checkoutQuantity').value),
-              deliveryPincode: document.getElementById('checkoutPincode').value,
-              city: document.getElementById('checkoutCity').value,
-              state: document.getElementById('checkoutState').value,
-              idempotencyKey: document.getElementById('checkoutIdempotencyKey').value,
-            }),
-          });
-          state.currentCheckoutId = checkout.id;
-          document.getElementById('queryCheckoutId').value = checkout.id;
-          setJson('checkoutOutput', checkout);
-          document.getElementById('checkoutIdempotencyKey').value = `playground-${Date.now()}`;
-          await refreshAvailability();
-          await refreshLocationInventory();
-        } catch (error) {
-          setJson('checkoutOutput', error);
-        }
-      }
-
-      async function payment(outcome) {
-        if (!state.currentCheckoutId) {
-          setJson('checkoutOutput', { message: 'Start a checkout first.' });
-          return;
+        function apiBase() {
+            return 'https://location-inventory-reservation.onrender.com';
         }
 
-        try {
-          const checkout = await call(`/checkouts/${state.currentCheckoutId}/payment/${outcome}`, { method: 'POST' });
-          setJson('checkoutOutput', checkout);
-          await refreshAvailability();
-          await refreshLocationInventory();
-        } catch (error) {
-          setJson('checkoutOutput', error);
-        }
-      }
-
-      async function expireAbandoned() {
-        try {
-          const result = await call('/checkouts/expire', { method: 'POST' });
-          setJson('checkoutOutput', result);
-          await refreshAvailability();
-          await refreshLocationInventory();
-        } catch (error) {
-          setJson('checkoutOutput', error);
-        }
-      }
-
-      async function refreshAvailability() {
-        const productId = document.getElementById('availabilityProductId').value;
-        if (!productId) {
-          document.getElementById('availabilityOutput').textContent = 'Enter or create a product first.';
-          return;
+        function setJson(id, value) {
+            document.getElementById(id).textContent = JSON.stringify(value, null, 2);
         }
 
-        try {
-          const availability = await call(`/products/${productId}/availability`);
-          setJson('availabilityOutput', availability);
-        } catch (error) {
-          setJson('availabilityOutput', error);
-        }
-      }
-
-      async function refreshLocationInventory() {
-        const locationId = document.getElementById('queryLocationId').value;
-        if (!locationId) {
-          document.getElementById('locationInventoryOutput').textContent = 'Enter or create a location first.';
-          return;
+        function ensureKey() {
+            const field = document.getElementById('checkoutIdempotencyKey');
+            if (!field.value) {
+                field.value = `playground-${Date.now()}`;
+            }
         }
 
-        try {
-          const locationInventory = await call(`/inventory/locations/${locationId}`);
-          setJson('locationInventoryOutput', locationInventory);
-        } catch (error) {
-          setJson('locationInventoryOutput', error);
+        async function call(path, options = {}) {
+            const response = await fetch(apiBase() + path, {
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                ...options,
+            });
+            const body = await response.json();
+            if (!response.ok) {
+                throw body;
+            }
+            return body;
         }
-      }
 
-      document.getElementById('checkoutIdempotencyKey').value = `playground-${Date.now()}`;
+        function syncIds(productId, locationId) {
+            if (productId) {
+                document.getElementById('inventoryProductId').value = productId;
+                document.getElementById('checkoutProductId').value = productId;
+                document.getElementById('availabilityProductId').value = productId;
+            }
+            if (locationId) {
+                document.getElementById('inventoryLocationId').value = locationId;
+                document.getElementById('queryLocationId').value = locationId;
+            }
+        }
+
+        async function createProduct() {
+            try {
+                const product = await call('/products', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        name: document.getElementById('productName').value
+                    }),
+                });
+                syncIds(product.id, '');
+                setJson('productOutput', product);
+            } catch (error) {
+                setJson('productOutput', error);
+            }
+        }
+
+        async function createLocation() {
+            try {
+                const location = await call('/locations', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        name: document.getElementById('locationName').value,
+                        city: document.getElementById('locationCity').value,
+                        state: document.getElementById('locationState').value,
+                        priority: Number(document.getElementById('locationPriority').value),
+                        servicePincodes: document
+                            .getElementById('locationPincodes')
+                            .value.split(',')
+                            .map((value) => value.trim())
+                            .filter(Boolean),
+                        active: document.getElementById('locationActive').value === 'true',
+                    }),
+                });
+                syncIds('', location.id);
+                setJson('locationOutput', location);
+            } catch (error) {
+                setJson('locationOutput', error);
+            }
+        }
+
+        async function addInventory() {
+            try {
+                const inventory = await call('/inventory', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        productId: document.getElementById('inventoryProductId').value,
+                        locationId: document.getElementById('inventoryLocationId').value,
+                        stock: Number(document.getElementById('inventoryStock').value),
+                    }),
+                });
+                setJson('inventoryWriteOutput', inventory);
+                await refreshAvailability();
+                await refreshLocationInventory();
+            } catch (error) {
+                setJson('inventoryWriteOutput', error);
+            }
+        }
+
+        async function startCheckout() {
+            try {
+                ensureKey();
+                const checkout = await call('/checkouts', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        productId: document.getElementById('checkoutProductId').value,
+                        quantity: Number(document.getElementById('checkoutQuantity').value),
+                        deliveryPincode: document.getElementById('checkoutPincode').value,
+                        city: document.getElementById('checkoutCity').value,
+                        state: document.getElementById('checkoutState').value,
+                        idempotencyKey: document.getElementById('checkoutIdempotencyKey').value,
+                    }),
+                });
+                state.currentCheckoutId = checkout.id;
+                document.getElementById('queryCheckoutId').value = checkout.id;
+                setJson('checkoutOutput', checkout);
+                document.getElementById('checkoutIdempotencyKey').value = `playground-${Date.now()}`;
+                await refreshAvailability();
+                await refreshLocationInventory();
+            } catch (error) {
+                setJson('checkoutOutput', error);
+            }
+        }
+
+        async function payment(outcome) {
+            if (!state.currentCheckoutId) {
+                setJson('checkoutOutput', {
+                    message: 'Start a checkout first.'
+                });
+                return;
+            }
+
+            try {
+                const checkout = await call(`/checkouts/${state.currentCheckoutId}/payment/${outcome}`, {
+                    method: 'POST'
+                });
+                setJson('checkoutOutput', checkout);
+                await refreshAvailability();
+                await refreshLocationInventory();
+            } catch (error) {
+                setJson('checkoutOutput', error);
+            }
+        }
+
+        async function expireAbandoned() {
+            try {
+                const result = await call('/checkouts/expire', {
+                    method: 'POST'
+                });
+                setJson('checkoutOutput', result);
+                await refreshAvailability();
+                await refreshLocationInventory();
+            } catch (error) {
+                setJson('checkoutOutput', error);
+            }
+        }
+
+        async function refreshAvailability() {
+            const productId = document.getElementById('availabilityProductId').value;
+            if (!productId) {
+                document.getElementById('availabilityOutput').textContent = 'Enter or create a product first.';
+                return;
+            }
+
+            try {
+                const availability = await call(`/products/${productId}/availability`);
+                setJson('availabilityOutput', availability);
+            } catch (error) {
+                setJson('availabilityOutput', error);
+            }
+        }
+
+        async function refreshLocationInventory() {
+            const locationId = document.getElementById('queryLocationId').value;
+            if (!locationId) {
+                document.getElementById('locationInventoryOutput').textContent = 'Enter or create a location first.';
+                return;
+            }
+
+            try {
+                const locationInventory = await call(`/inventory/locations/${locationId}`);
+                setJson('locationInventoryOutput', locationInventory);
+            } catch (error) {
+                setJson('locationInventoryOutput', error);
+            }
+        }
+
+        document.getElementById('checkoutIdempotencyKey').value = `playground-${Date.now()}`;
     </script>
-  </body>
+</body>
+
 </html>
